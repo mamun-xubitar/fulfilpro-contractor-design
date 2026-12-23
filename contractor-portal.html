@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>FulfilPro Contractor Portal</title>
+<meta name="claude:search" content="Clickable prototype of a contractor portal for phone outreach. A contractor works through today's client list, opens one client at a time, records the call and marks it completed, and sends tasks and messages to the office. Blue and gray business app look, for desktop and mobile.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="shared.css">
+<style>
+body{padding-bottom:0}
+.hd{position:sticky;top:0;z-index:30;background:var(--g900);color:#fff}
+.hd .in{max-width:1240px;margin:auto;height:60px;padding:0 20px;display:flex;align-items:center;gap:20px}
+.brand{font-size:18px;font-weight:700;color:#60a5fa;line-height:1.1}.brand small{display:block;font-size:12px;font-weight:400;color:#d1d5db}
+.hd nav{display:flex;gap:4px}.hd nav a{display:flex;gap:8px;align-items:center;color:#d1d5db;padding:9px 14px;border-radius:8px;font-weight:500}.hd nav a:hover{background:#374151}.hd nav a.on{background:var(--blue);color:#fff}
+.when{text-align:right;font-size:12px;color:#d1d5db;line-height:1.35}.when b{color:#fff;font-weight:600}
+.hd .btn{background:transparent;color:#fff;border-color:#4b5563}.hd .btn:hover{background:#374151}
+main{max-width:1240px;margin:auto;padding:20px;display:grid;gap:16px}
+.nosel{user-select:none;-webkit-user-select:none}
+.prog{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 20px;align-items:center}
+.prog .bar{grid-column:1/-1;height:10px}.big{font-size:18px;font-weight:700;color:var(--g900)}
+.cl{display:grid;grid-template-columns:44px minmax(0,1.5fr) minmax(0,1fr) 140px minmax(0,1.3fr) 108px;gap:12px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--g100)}
+.cl:last-child{border:0}.cl.h{background:var(--g50);font-size:12px;font-weight:600;color:var(--g500);border-bottom:1px solid var(--g200)}
+.cl .why{font-size:12px;color:var(--g500)}
+.rec{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;align-items:start}
+.our{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--g100)}
+.our:last-of-type{border:0}.our dt{font-size:12px;color:var(--g500)}.our dd{margin:0;color:var(--g900);font-weight:600;overflow-wrap:anywhere}
+.our .new{grid-column:2/-1;margin-top:4px}.our .new input{border-color:#f59e0b;background:var(--amber-50)}
+.yn{display:flex;gap:4px}.yn button{border:1px solid var(--g300);border-radius:8px;padding:4px 8px;font-size:12px;font-weight:600;color:var(--g600);background:#fff}
+.yn .ok.on{background:var(--green-100);border-color:#86efac;color:var(--green)}.yn .ch.on{background:var(--amber-100);border-color:#fcd34d;color:var(--amber-ink)}
+.act{position:sticky;bottom:0;z-index:20;background:#fff;border:1px solid var(--g200);border-radius:12px 12px 0 0;box-shadow:0 -4px 12px rgba(0,0,0,.06);padding:12px 16px;display:flex;gap:10px;align-items:center}
+.tk{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1.15fr) 84px 92px 128px;gap:12px;align-items:center;padding:11px 16px;border-bottom:1px solid var(--g100);width:100%;text-align:left}.tk:hover{background:var(--g50)}.tk:last-child{border:0}
+.tk.h{background:var(--g50)!important;font-size:12px;font-weight:600;color:var(--g500);border-bottom:1px solid var(--g200)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:16px;align-items:start}
+.now{display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--blue-50)}.now .disc{width:40px;height:40px;background:var(--blue);color:#fff;flex:none}.now .lb,.now .sub{display:block;font-size:12px}.now .lb{color:var(--blue-d);font-weight:600}.now b{font-size:16px}.now .sub{color:#475569}
+.to{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--g100);flex-wrap:wrap}.to select{width:auto;padding:5px 10px}.to label{font-size:12px;color:var(--g500)}.to .sub{margin-left:auto}
+.thread{display:grid;gap:10px;padding:16px;align-content:end}
+.full-state{min-height:calc(100dvh - 60px);display:grid;place-items:center;padding:20px}.full-state .card{max-width:520px;width:100%;padding:28px;display:grid;gap:14px;text-align:center;justify-items:center}
+.disc{width:56px;height:56px;border-radius:99px;display:grid;place-items:center;background:var(--blue-100);color:var(--blue)}.disc.red{background:#fee2e2;color:var(--red)}.disc.amber{background:var(--amber-100);color:var(--amber-ink)}.disc.green{background:var(--green-100);color:var(--green)}
+.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--g200);border:1px solid var(--g200);border-radius:8px;overflow:hidden;width:100%}.sum div{background:#fff;padding:10px 12px;text-align:left}.sum b{display:block;font-size:18px;color:var(--g900)}.sum span{font-size:12px;color:var(--g500)}
+.admbar{background:var(--amber-100);color:var(--amber-ink);border-bottom:1px solid #fcd34d;position:sticky;top:60px;z-index:29}.admbar>div{max-width:1240px;margin:auto;padding:8px 20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px}.admbar select{width:auto;padding:5px 8px}.admbar .grow{min-width:220px}
+main :disabled{cursor:not-allowed}main .pick button:disabled:not(.on),main .yn button:disabled:not(.on){opacity:.6}
+.bnav{display:none}.mob{display:none}
+@media(max-width:860px){
+.hd .in{padding:0 16px;gap:12px}.hd nav,.when{display:none}.hd .in>.av:last-child{margin-left:0}.hd .brand+nav+.when+.av{margin-left:auto}.admbar>div{padding:8px 14px}.hd .btn{margin-left:auto}
+.bnav{display:grid;grid-template-columns:1fr 1fr;position:fixed;bottom:0;left:0;right:0;z-index:25;background:#fff;border-top:1px solid var(--g200)}
+.bnav a{display:grid;justify-items:center;gap:2px;padding:9px 0;font-size:12px;font-weight:600;color:var(--g500);position:relative}.bnav a.on{color:var(--blue)}.bnav .cnt{position:absolute;top:5px;left:calc(50% + 10px)}
+main{padding:14px 14px 84px;gap:12px}.rec,.two{grid-template-columns:minmax(0,1fr)}
+.cl.h,.tk.h{display:none}.cl{grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;padding:12px 14px}.cl .n{display:none}.cl .co{grid-column:1}.cl .pe{grid-column:1;font-size:13px}.cl .ty{grid-column:1}.cl .why{grid-column:1}.cl .go{grid-column:2;grid-row:1/span 4}
+.cl .btn{padding:11px 16px}.now{flex-wrap:wrap}.now .btn{width:100%;padding:12px}.two>.card .sw{display:grid;grid-template-columns:1fr 1fr;width:100%}.tk{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px}.tk>:first-child{grid-column:1/-1}.tk>:nth-child(2){grid-column:1/-1}.tk>:nth-child(4){justify-self:start}
+.act{bottom:58px;margin:0 -14px -26px;border-radius:0;padding:10px 14px}.act .hint{display:none}.act .btn{padding:12px 14px}.act .btn.p{flex:1}
+.pick button{padding:10px 13px}.yn button{padding:8px 10px}.our{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}.our dt{grid-column:1/-1}.our .new{grid-column:1/-1}.sum{grid-template-columns:repeat(2,minmax(0,1fr))}.g2.keep,[data-opp]{grid-template-columns:minmax(0,1fr)!important}.md .g2{grid-template-columns:minmax(0,1fr)}
+}
+</style></head><body><div id="app"></div>
+<script src="shared.js"></script><script src="portal.js"></script></body></html>
