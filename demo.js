@@ -24,9 +24,7 @@ app.addEventListener('change',e=>{const t=e.target;
   if(t.id==='ft'){F.t=t.value;custFilter()}else if(t.id==='fc'){F.c=t.value;custFilter()}
   else if(t.closest('.cu label')){const l=t.closest('label').textContent;if(l.includes('VIP only')){F.vip=t.checked;custFilter()}
     else if(l.includes('Select all')){sel.clear();if(t.checked)rows('.cu tbody tr').forEach((tr,i)=>{if(!tr.hidden)sel.add(i)});draw();rows('.cu label').find(x=>x.textContent.includes('Select all')).querySelector('input').checked=t.checked}}
-  else if(t.closest('#ot')&&t.tagName==='SELECT'){const s=rows('#ot select');O.u=s[0].value;O.t=s[1].value;taskFilter()}
-  else if(t.id==='rc'&&t.value!==D){t.value=D;toast('The sample report in this demo covers Daniel.')}
-  else if(t.id==='rd'){toast('The sample report in this demo covers 9 February.')}});
+  else if(t.closest('#ot')&&t.tagName==='SELECT'){const s=rows('#ot select');O.u=s[0].value;O.t=s[1].value;taskFilter()}});
 // Capture phase: these are handled here only.
 document.addEventListener('click',e=>{const a=e.target.closest('.side a');if(a){const n=a.title;if(!['Customers','Contractors','Tasks'].includes(n)){e.preventDefault();later(n)}return}
   const b=e.target.closest('button,svg');if(!b)return;const x=b.textContent.trim();

@@ -28,10 +28,13 @@ const SCREENS=[
 ['A22','fulfilpro','tasks','Tasks and messages','Tasks from contractors, tasks for contractors, and messages.','Tasks for the office'],
 ['A23','fulfilpro','give-task','Give to staff','Hand a quote or sample to one of your staff.','Tasks for the office'],
 ['A24','fulfilpro','assign-task','Give a contractor a task','Does not open the client record unless you tick the box.','Tasks for the office'],
-['A25','fulfilpro','reports','Daily report','Clients you gave and clients they found, with results from the notes.','Reports'],
+['A25','fulfilpro','reports','Daily report','Who sent the daily summary, and the results from the notes.','Reports'],
 ['A26','fulfilpro','reports-weekly','Weekly report','Day by day.','Reports'],
 ['A27','fulfilpro','reports-monthly','Monthly report','The month so far.','Reports'],
-['A28','fulfilpro','report-email','Daily summary email','Sent to you when a contractor finishes the day.','Reports'],
+['A40','fulfilpro','summary','Daily summary','What one contractor did that day, and what they added in their own words.','Reports'],
+['A42','fulfilpro','summary-today','Summary not sent yet','The day so far. It comes when they finish, or at midnight.','Reports'],
+['A28','fulfilpro','report-email','Daily summary email','The same summary by email. No phone numbers or email addresses in it.','Reports'],
+['A41','fulfilpro','summary-settings','Who gets the email','Tick the people who should receive the summaries.','Reports'],
 ['A29','fulfilpro','contractors','Contractors','Accounts, working hours and progress.','Contractor accounts'],
 ['A30','fulfilpro','add-contractor','Add contractor','Sign-in days, hours and a daily limit.','Contractor accounts'],
 ['A31','fulfilpro','suspend','Suspend','Signs the contractor out at once.','Contractor accounts'],
@@ -52,7 +55,8 @@ const SCREENS=[
 ['P20','contractor-portal','tasks-people','Choosing who to message','Shows only when you allow more than one person.','Tasks and messages'],
 ['P10','contractor-portal','new-task','New task','Linked to a client, with priority and due date.','Tasks and messages'],
 ['P11','contractor-portal','task','One task','Details stay closed when the client is completed.','Tasks and messages'],
-['P12','contractor-portal','finish','Finish the day','Sends you the summary and signs out.','End of the day'],
+['P12','contractor-portal','finish','Today’s summary','Their work is filled in. They can add notes, but cannot change it.','End of the day'],
+['P21','contractor-portal','send-summary','Send the summary','Sends it to you and finishes the day. It cannot be changed after that.','End of the day'],
 ['P13','contractor-portal','day-finished','Day finished','','End of the day'],
 ['P14','contractor-portal','list-closed','After midnight','The list closes by itself, Sydney time.','End of the day'],
 ['P15','contractor-portal','no-clients','Nothing released yet','','End of the day'],
@@ -62,5 +66,6 @@ const SCREENS=[
 ['M01','contractor-portal','clients','Phone: today’s clients','','On a phone'],
 ['M02','contractor-portal','client','Phone: client record','','On a phone'],
 ['M03','contractor-portal','new-client','Phone: new client','','On a phone'],
-['M04','contractor-portal','tasks','Phone: tasks and messages','','On a phone']];
+['M04','contractor-portal','tasks','Phone: tasks and messages','','On a phone'],
+['M05','contractor-portal','finish','Phone: today’s summary','','On a phone']];
 if(typeof module!=='undefined')module.exports=SCREENS;
